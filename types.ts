@@ -1,0 +1,59 @@
+export enum OperationType {
+  DEPOSIT = 'DEPOSIT',
+  WITHDRAWAL = 'WITHDRAWAL',
+  RECHARGE = 'RECHARGE',
+  SAVINGS = 'SAVINGS',
+  CONSULTATION = 'CONSULTATION',
+  CREATE_ACCOUNT = 'CREATE_ACCOUNT',
+  
+  // Operations from V1
+  CHANGE_EMAIL = 'CHANGE_EMAIL',
+  FORGOT_PASSWORD = 'FORGOT_PASSWORD',
+  ACCOUNT_LOCKED = 'ACCOUNT_LOCKED',
+  EXPENSE_SUMMARY = 'EXPENSE_SUMMARY',
+  BLOCK_CARD = 'BLOCK_CARD',
+  ORDER_CARD = 'ORDER_CARD',
+  CONTACT_ADVISOR = 'CONTACT_ADVISOR',
+  REQUEST_STATEMENT = 'REQUEST_STATEMENT',
+  REQUEST_PROOF = 'REQUEST_PROOF',
+  DISPUTE_TRANSACTION = 'DISPUTE_TRANSACTION',
+  ADD_BENEFICIARY = 'ADD_BENEFICIARY',
+  TRANSACTION_HISTORY = 'TRANSACTION_HISTORY',
+  SCHEDULE_TRANSFER = 'SCHEDULE_TRANSFER',
+  AUTOMATE_SAVINGS = 'AUTOMATE_SAVINGS',
+
+  // New Operations from V2
+  TERMINATE_ACCOUNT = 'TERMINATE_ACCOUNT',
+  RENEW_CARD = 'RENEW_CARD',
+  MODIFY_LIMITS = 'MODIFY_LIMITS',
+  YIELD_CONSULTATION = 'YIELD_CONSULTATION',
+  WITHDRAW_FROM_SAVINGS = 'WITHDRAW_FROM_SAVINGS',
+  DECLARE_FRAUD = 'DECLARE_FRAUD',
+
+  // General
+  GREETING = 'GREETING',
+  UNKNOWN = 'UNKNOWN',
+  INFORMATIONAL_QUERY = 'INFORMATIONAL_QUERY', 
+  NONE = 'NONE'
+}
+
+export interface Message {
+  id: string;
+  sender: 'user' | 'ai';
+  text: string;
+}
+
+export interface Account {
+  holderName: string;
+  accountNumber: string;
+  balance: number;
+  savings: number;
+  email?: string;
+}
+
+export interface OperationParameters {
+  amount?: number;
+  recipient?: string;
+  percentage?: number;
+  details?: string;
+}
